@@ -1,15 +1,17 @@
-# Robots.txt for Qayem & Raf (قايم ورف)
+# Robots.txt for Qayem & Raf (قايم ورف للمشغولات المعدنية وحلول التخزين)
 User-agent: *
 Allow: /
-Allow: /images/
-Allow: /assets/
 Disallow: /admin/
-Disallow: /account/
-Disallow: /checkout/
-Disallow: /cart/
-Disallow: /api/
-Disallow: /*?*sort=
-Disallow: /*?*page=
+Disallow: /ar/cart
+Disallow: /en/cart
+Disallow: /ar/checkout
+Disallow: /en/checkout
+Disallow: /ar/account
+Disallow: /en/account
+Disallow: /ar/wishlist
+Disallow: /en/wishlist
+Disallow: /ar/auth/
+Disallow: /en/auth/
 
-# Sitemaps
+# Dynamic Sitemap Index
 Sitemap: https://qayemwraf.com/sitemap.xml
