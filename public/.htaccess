@@ -6,21 +6,23 @@
   RewriteRule ^sitemap\.xml$ sitemap.php [L,QSA]
   RewriteRule ^sitemap-([a-z0-9-]+)\.xml$ sitemap.php?part=$1 [L,QSA]
 
-  # 2. Never rewrite existing static files or directories (including /admin and sitemap.php)
+  # 2. Never rewrite existing static files or directories (including /admin, /css, and sitemap.php)
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
-  # 3. Never rewrite robots.txt or admin backend paths
+  # 3. Never rewrite robots.txt, xsl stylesheets, or admin backend paths
   RewriteRule ^robots\.txt$ - [L]
+  RewriteRule ^css/sitemap_css/.*\.xsl$ - [L]
   RewriteRule ^admin(/.*)?$ - [L]
 
   # 4. Everything else goes to index.html for React Router
   RewriteRule ^ index.html [L]
 </IfModule>
 
-# Correct MIME types for XML and plain text
+# Correct MIME types for XML, XSL, and plain text
 <IfModule mod_mime.c>
   AddType application/xml .xml
+  AddType application/xml .xsl
   AddType text/plain .txt
 </IfModule>

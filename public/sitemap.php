@@ -404,6 +404,7 @@ header('X-Robots-Tag: noindex, follow');
 if (!isBrowserRequest()) {
     header('Content-Type: application/xml; charset=UTF-8');
     echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+    echo '<?xml-stylesheet type="text/xsl" href="/css/sitemap_css/main-sitemap.xsl"?>' . "\n";
     if ($isIndex) {
         echo '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
         foreach ($childSitemaps as $sm) {
