@@ -278,15 +278,9 @@ function buildLocalizedEntries(string $siteUrl, array $routes): array {
 }
 
 function isBrowserRequest(): bool {
-    if (isset($_GET['format']) && strtolower((string) $_GET['format']) === 'xml') {
-        return false;
-    }
-    $ua = (string) ($_SERVER['HTTP_USER_AGENT'] ?? '');
-    if ($ua === '' || preg_match('/bot|crawl|spider|slurp|mediapartners|inspectiontool|curl|wget|python|postman|screaming frog|lighthouse|facebookexternalhit|whatsapp|telegram/i', $ua)) {
-        return false;
-    }
-    $accept = (string) ($_SERVER['HTTP_ACCEPT'] ?? '');
-    return str_contains($accept, 'text/html');
+    // Always serve pure XML for /sitemap.xml and /sitemap-*.xml so Google Search Console
+    // and CDNs never receive or cache HTML. Pass ?view=html for interactive browser UI.
+    return isset($_GET['view']) && strtolower((string) $_GET['view']) === 'html';
 }
 
 function esc(string $v): string {
@@ -404,7 +398,7 @@ if (!$isIndex) {
 }
 
 header('Cache-Control: public, max-age=600, must-revalidate');
-header('Vary: Accept, User-Agent');
+header('X-Robots-Tag: noindex, follow');
 
 // ── XML OUTPUT (Googlebot, Bingbot, Search Console, curl, ?format=xml) ──
 if (!isBrowserRequest()) {
@@ -595,7 +589,7 @@ $currentRawUrl = ($isIndex ? '/sitemap.xml' : '/sitemap-' . $part . '.xml') . '?
                 <tr>
                   <td class="num"><?= $idx + 1 ?></td>
                   <td><strong><?= esc($sm['title']) ?></strong></td>
-                  <td class="url-cell"><a href="<?= esc($sm['loc']) ?>"><?= esc($sm['loc']) ?></a></td>
+                  <td class="url-cell"><a href="<?= esc($sm['loc']) ?>?view=html"><?= esc($sm['loc']) ?></a></td>
                   <td><span class="pill pill-main"><?= (int) $sm['count'] ?> رابط</span></td>
                   <td class="date"><?= esc($sm['lastmod']) ?></td>
                 </tr>
