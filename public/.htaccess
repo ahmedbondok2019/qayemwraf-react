@@ -11,18 +11,18 @@
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
-  # 3. Never rewrite robots.txt, xsl stylesheets, or admin backend paths
+  # 3. Never rewrite robots.txt, css stylesheets, or admin backend paths
   RewriteRule ^robots\.txt$ - [L]
-  RewriteRule ^css/sitemap_css/.*\.xsl$ - [L]
+  RewriteRule ^css/sitemap_css/.*\.css$ - [L]
   RewriteRule ^admin(/.*)?$ - [L]
 
   # 4. Everything else goes to index.html for React Router
   RewriteRule ^ index.html [L]
 </IfModule>
 
-# Correct MIME types for XML, XSL, and plain text
+# Correct MIME types for XML, CSS, and plain text
 <IfModule mod_mime.c>
   AddType application/xml .xml
-  AddType application/xml .xsl
+  AddType text/css .css
   AddType text/plain .txt
 </IfModule>

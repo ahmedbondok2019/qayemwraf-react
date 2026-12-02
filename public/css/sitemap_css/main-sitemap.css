@@ -1,0 +1,137 @@
+@namespace "http://www.sitemaps.org/schemas/sitemap/0.9";
+@namespace xhtml "http://www.w3.org/1999/xhtml";
+
+* {
+  box-sizing: border-box;
+}
+
+sitemapindex,
+urlset {
+  display: block;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  color: #334155;
+  background: #ffffff;
+  counter-reset: row-num;
+}
+
+sitemapindex::before,
+urlset::before {
+  display: block;
+  margin-bottom: 18px;
+  padding: 18px 22px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #0f172a;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: pre-line;
+  line-height: 1.7;
+}
+
+sitemapindex::before {
+  content: "XML Sitemap Index\AThis dynamic XML Sitemap Index lists all child sitemaps for search engines (Google Search Console compliant).";
+}
+
+urlset::before {
+  content: "XML Sitemap\AThis dynamic XML Sitemap lists all indexable URLs for search engines (Google Search Console compliant).";
+}
+
+xhtml|link {
+  display: none;
+}
+
+sitemap,
+url {
+  display: grid;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #e2e8f0;
+  counter-increment: row-num;
+}
+
+sitemap {
+  grid-template-columns: 38px minmax(0, 1fr) 110px;
+}
+
+url {
+  grid-template-columns: 38px minmax(0, 1fr) 105px 80px 58px;
+}
+
+sitemap:nth-of-type(odd),
+url:nth-of-type(odd) {
+  background: #f8fafc;
+}
+
+sitemap:hover,
+url:hover {
+  background: #eef2ff;
+}
+
+sitemap::before,
+url::before {
+  content: counter(row-num);
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+loc {
+  display: block;
+  color: #1d4ed8;
+  font-weight: 600;
+  word-break: break-all;
+  user-select: all;
+  cursor: text;
+}
+
+lastmod {
+  color: #64748b;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+changefreq {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+
+priority {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e0e7ff;
+  color: #1e40af;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  sitemap,
+  url {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 6px 10px;
+  }
+  lastmod,
+  changefreq,
+  priority {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
