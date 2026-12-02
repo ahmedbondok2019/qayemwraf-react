@@ -278,9 +278,20 @@ function buildLocalizedEntries(string $siteUrl, array $routes): array {
 }
 
 function isBrowserRequest(): bool {
-    // Always serve pure XML for /sitemap.xml and /sitemap-*.xml so Google Search Console
-    // and CDNs never receive or cache HTML. Pass ?view=html for interactive browser UI.
-    return isset($_GET['view']) && strtolower((string) $_GET['view']) === 'html';
+    if (isset($_GET['format']) && strtolower((string) $_GET['format']) === 'xml') {
+        return false;
+    }
+    if (isset($_GET['view']) && strtolower((string) $_GET['view']) === 'html') {
+        return true;
+    }
+    $ua = (string) ($_SERVER['HTTP_USER_AGENT'] ?? '');
+    if ($ua === '' || preg_match('/google|bot|crawl|spider|slurp|mediapartners|inspectiontool|headless|curl|wget|python|postman|screaming frog|lighthouse|ahrefs|semrush|bing|yandex|facebookexternalhit|whatsapp|telegram/i', $ua)) {
+        return false;
+    }
+    $accept = (string) ($_SERVER['HTTP_ACCEPT'] ?? '');
+    $fetchDest = strtolower((string) ($_SERVER['HTTP_SEC_FETCH_DEST'] ?? ''));
+    $fetchMode = strtolower((string) ($_SERVER['HTTP_SEC_FETCH_MODE'] ?? ''));
+    return str_contains($accept, 'text/html') && $fetchDest === 'document' && $fetchMode === 'navigate';
 }
 
 function esc(string $v): string {
@@ -397,7 +408,8 @@ if (!$isIndex) {
     }
 }
 
-header('Cache-Control: public, max-age=600, must-revalidate');
+header('Cache-Control: private, no-store, no-cache, must-revalidate, max-age=0');
+header('Pragma: no-cache');
 header('X-Robots-Tag: noindex, follow');
 
 // ── XML OUTPUT (Googlebot, Bingbot, Search Console, curl, ?format=xml) ──
@@ -590,7 +602,7 @@ $currentRawUrl = ($isIndex ? '/sitemap.xml' : '/sitemap-' . $part . '.xml') . '?
                 <tr>
                   <td class="num"><?= $idx + 1 ?></td>
                   <td><strong><?= esc($sm['title']) ?></strong></td>
-                  <td class="url-cell"><a href="<?= esc($sm['loc']) ?>?view=html"><?= esc($sm['loc']) ?></a></td>
+                  <td class="url-cell"><a href="<?= esc($sm['loc']) ?>"><?= esc($sm['loc']) ?></a></td>
                   <td><span class="pill pill-main"><?= (int) $sm['count'] ?> رابط</span></td>
                   <td class="date"><?= esc($sm['lastmod']) ?></td>
                 </tr>
